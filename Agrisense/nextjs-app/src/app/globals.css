@@ -1,0 +1,430 @@
+@import "tailwindcss";
+
+/* ===================================================
+   🌾 AGRICULTURE COLOR PALETTE
+   Forest Greens · Harvest Golds · Warm Earth Browns
+   =================================================== */
+
+:root {
+  /* Accent Palette (theme-independent) */
+  --forest-300: #6abe83;
+  --forest-400: #4a9e68;
+  --forest-500: #2d7a4f;
+  --forest-600: #1f5f3b;
+  --forest-700: #174a2e;
+
+  --gold-300: #f5d778;
+  --gold-400: #e6b830;
+  --gold-500: #c9982a;
+  --gold-600: #a67c1c;
+
+  --earth-300: #c09a6b;
+  --earth-400: #a07850;
+  --earth-500: #7a5a3a;
+  --earth-600: #5c3f28;
+
+  --terracotta-400: #cd7b5b;
+  --terracotta-500: #b5654a;
+
+  --sage-400: #8faa7c;
+  --sage-500: #6d8e5e;
+
+  --wheat-300: #f0ddb0;
+  --wheat-400: #d9c48e;
+
+  --sky-400: #6db3d4;
+  --violet-400: #9b8ec4;
+
+  --radius: 16px;
+  --radius-lg: 24px;
+}
+
+/* ===================================================
+   🌙 DARK THEME — Deep Forest Night
+   =================================================== */
+[data-theme="dark"] {
+  --bg-primary: #0d1210;
+  --bg-secondary: #151d18;
+  --bg-card: rgba(21, 31, 24, 0.7);
+  --bg-card-hover: rgba(30, 45, 34, 0.6);
+  --bg-header: rgba(13, 18, 16, 0.85);
+  --border: rgba(58, 78, 58, 0.45);
+  --border-accent: rgba(74, 158, 104, 0.4);
+  --text-primary: #e8ece6;
+  --text-secondary: #9aaa98;
+  --text-muted: #687a68;
+  --bar-bg: rgba(255, 255, 255, 0.06);
+  --selection-bg: rgba(74, 158, 104, 0.3);
+  --grid-dot: rgba(106, 190, 131, 0.35);
+  --grid-opacity: 0.025;
+  --glow-color: rgba(45, 122, 79, 0.12);
+  --toggle-bg: rgba(30, 42, 33, 0.8);
+  --toggle-border: rgba(58, 78, 58, 0.6);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
+  --alert-warn-bg: rgba(198, 152, 42, 0.08);
+  --alert-warn-border: rgba(198, 152, 42, 0.3);
+  --crop-primary-bg: rgba(45, 122, 79, 0.06);
+}
+
+/* ===================================================
+   ☀️ LIGHT THEME — Warm Harvest Morning
+   =================================================== */
+[data-theme="light"] {
+  --bg-primary: #f7f4ee;
+  --bg-secondary: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.88);
+  --bg-card-hover: rgba(245, 250, 240, 0.7);
+  --bg-header: rgba(247, 244, 238, 0.9);
+  --border: rgba(190, 180, 160, 0.45);
+  --border-accent: rgba(45, 122, 79, 0.35);
+  --text-primary: #1c2618;
+  --text-secondary: #4a5a44;
+  --text-muted: #7a8a72;
+  --bar-bg: rgba(45, 60, 40, 0.08);
+  --selection-bg: rgba(45, 122, 79, 0.15);
+  --grid-dot: rgba(45, 60, 40, 0.2);
+  --grid-opacity: 0.04;
+  --glow-color: rgba(45, 122, 79, 0.06);
+  --toggle-bg: rgba(240, 238, 230, 0.95);
+  --toggle-border: rgba(190, 180, 160, 0.6);
+  --shadow-card: 0 2px 12px rgba(60, 50, 30, 0.08);
+  --alert-warn-bg: rgba(198, 152, 42, 0.06);
+  --alert-warn-border: rgba(198, 152, 42, 0.3);
+  --crop-primary-bg: rgba(45, 122, 79, 0.05);
+}
+
+/* ===================================================
+   BASE STYLES
+   =================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background 0.45s ease, color 0.35s ease;
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--text-primary);
+}
+
+/* ===================================================
+   BACKGROUND EFFECTS
+   =================================================== */
+.bg-effects {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-effects::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 45% at 50% -8%, var(--glow-color), transparent 55%);
+}
+
+.bg-effects::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: var(--grid-opacity);
+}
+
+/* ===================================================
+   HEADER
+   =================================================== */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.45s ease, border-color 0.35s ease;
+}
+
+/* ===================================================
+   TOGGLE BUTTONS
+   =================================================== */
+.toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 10px;
+  background: var(--toggle-bg);
+  border: 1px solid var(--toggle-border);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-family: inherit;
+}
+
+.toggle-btn:hover {
+  border-color: var(--border-accent);
+  color: var(--forest-400);
+}
+
+/* ===================================================
+   CARDS
+   =================================================== */
+.soil-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.soil-card:hover {
+  border-color: var(--border-accent);
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.soil-card.primary {
+  border-color: var(--border-accent);
+  background: var(--crop-primary-bg);
+}
+
+/* ===================================================
+   NUTRIENT CARDS
+   =================================================== */
+.nutrient-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.nutrient-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+/* ===================================================
+   PROGRESS BARS
+   =================================================== */
+.nutrient-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bar-bg);
+  overflow: hidden;
+  position: relative;
+}
+
+.nutrient-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1.5s ease-out;
+}
+
+.nutrient-bar-optimal {
+  position: absolute;
+  top: -1px;
+  height: 8px;
+  border-left: 2px solid rgba(45, 122, 79, 0.55);
+  border-right: 2px solid rgba(45, 122, 79, 0.55);
+  background: rgba(45, 122, 79, 0.07);
+}
+
+/* Bar color classes */
+.bar-ph { background: linear-gradient(90deg, var(--violet-400), #7c6bac); }
+.bar-moisture { background: linear-gradient(90deg, var(--sky-400), #4a98b8); }
+.bar-nitrogen { background: linear-gradient(90deg, var(--forest-300), var(--forest-500)); }
+.bar-phosphorus { background: linear-gradient(90deg, var(--gold-300), var(--gold-500)); }
+.bar-potassium { background: linear-gradient(90deg, var(--earth-300), var(--earth-500)); }
+.bar-temp { background: linear-gradient(90deg, var(--terracotta-400), var(--terracotta-500)); }
+
+/* ===================================================
+   ALERT CARDS
+   =================================================== */
+.alert-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.125rem 1.5rem;
+  border-radius: var(--radius);
+  backdrop-filter: blur(12px);
+}
+
+.alert-warning {
+  background: var(--alert-warn-bg);
+  border: 1px solid var(--alert-warn-border);
+}
+
+.alert-critical {
+  background: rgba(181, 101, 74, 0.08);
+  border: 1px solid rgba(181, 101, 74, 0.3);
+}
+
+/* ===================================================
+   ADVICE CARDS
+   =================================================== */
+.advice-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius);
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+}
+
+.advice-card:hover {
+  transform: translateY(-1px);
+}
+
+.advice-medium {
+  background: rgba(198, 152, 42, 0.05);
+  border: 1px solid rgba(198, 152, 42, 0.2);
+}
+
+.advice-low {
+  background: rgba(45, 122, 79, 0.05);
+  border: 1px solid rgba(45, 122, 79, 0.2);
+}
+
+/* ===================================================
+   MATCH PILLS
+   =================================================== */
+.match-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3rem 0.625rem;
+  border-radius: 8px;
+  background: var(--bar-bg);
+  border: 1px solid var(--border);
+  font-size: 0.7rem;
+  transition: background 0.3s ease;
+}
+
+/* ===================================================
+   SENSOR TAGS
+   =================================================== */
+.sensor-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.875rem;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  transition: background 0.35s ease, border 0.35s ease;
+}
+
+/* ===================================================
+   ANIMATIONS
+   =================================================== */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-in { animation: fade-in 0.5s ease-out forwards; }
+.animate-pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+/* ===================================================
+   LOCATION SELECTOR OVERRIDES
+   =================================================== */
+.location-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(16px);
+}
+
+.gps-btn {
+  background: linear-gradient(135deg, var(--forest-500), var(--forest-600));
+  box-shadow: 0 4px 16px rgba(45, 122, 79, 0.35);
+}
+
+.gps-btn:hover {
+  background: linear-gradient(135deg, var(--forest-400), var(--forest-500));
+}
+
+/* ===================================================
+   LOADING SPINNER
+   =================================================== */
+.spinner-outer {
+  border-color: var(--border);
+}
+
+.spinner-inner {
+  border-color: var(--forest-400);
+  border-top-color: transparent;
+}
+
+.spinner-ring {
+  border-color: rgba(74, 158, 104, 0.3);
+  border-bottom-color: transparent;
+}
+
+/* ===================================================
+   LEAFLET DARK THEME OVERRIDES
+   =================================================== */
+[data-theme="dark"] .leaflet-container {
+  background: #151d18;
+}
+
+[data-theme="dark"] .leaflet-tile {
+  filter: brightness(0.7) contrast(1.1) saturate(0.8);
+}
+
+[data-theme="dark"] .leaflet-control-zoom a {
+  background: #1e2a22 !important;
+  color: #9aaa98 !important;
+  border-color: rgba(58, 78, 58, 0.45) !important;
+}
+
+/* ===================================================
+   FOOTER
+   =================================================== */
+.app-footer {
+  border-top: 1px solid var(--border);
+  transition: border-color 0.35s ease;
+}
+
+/* ===================================================
+   RESPONSIVE
+   =================================================== */
+@media (max-width: 768px) {
+  .hide-mobile { display: none; }
+}
+
+@media (max-width: 480px) {
+  .toggle-btn {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.7rem;
+  }
+}
