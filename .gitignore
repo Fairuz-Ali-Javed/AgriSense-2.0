@@ -2,3 +2,10 @@
 Data/
 venv/
 logs
+# Environment and secrets
+.env
+**/.env
+venv/
+**/venv/
+__pycache__/
+*.pyc
