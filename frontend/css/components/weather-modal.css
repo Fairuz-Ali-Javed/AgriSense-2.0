@@ -1,0 +1,321 @@
+/* ============================================================
+   AgriSense — IMD Agromet Weather Modal Component Styles
+   ============================================================ */
+
+.weather-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-base), visibility var(--transition-base);
+}
+
+.weather-modal-backdrop--open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.weather-modal-panel {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  max-width: 1080px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: var(--space-6);
+  position: relative;
+  scrollbar-width: thin;
+}
+
+/* ── IMD Header ─────────────────────────────────────────── */
+.imd-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  gap: var(--space-4);
+}
+
+.imd-emblem-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px var(--space-3);
+  background: rgba(21, 76, 45, 0.1);
+  color: var(--color-brand);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-2);
+}
+
+.imd-emblem-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.imd-title {
+  font-size: 20px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: 2px;
+}
+
+.imd-subtitle {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.imd-subtitle svg {
+  width: 13px;
+  height: 13px;
+  color: var(--color-brand);
+}
+
+.imd-header-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.imd-select {
+  padding: 8px var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  border: 1.5px solid var(--color-brand);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-input);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  outline: none;
+}
+
+/* ── Atmospheric Synopsis ───────────────────────────────── */
+.imd-synopsis-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.imd-synopsis-card {
+  background: var(--color-bg-input);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid var(--color-border);
+}
+
+.imd-syn-label {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+}
+
+.imd-syn-val {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.imd-syn-desc {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+/* ── 7-Day IMD Matrix Table ─────────────────────────────── */
+.imd-table-wrap {
+  overflow-x: auto;
+  margin-bottom: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.imd-forecast-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 900px;
+}
+
+.imd-forecast-table th {
+  background: var(--color-bg-input);
+  padding: 10px var(--space-3);
+  text-align: left;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.imd-forecast-table td {
+  padding: 10px var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  vertical-align: top;
+}
+
+.imd-table-row--today {
+  background: var(--color-brand-light);
+}
+
+.imd-col-date {
+  white-space: nowrap;
+}
+
+.imd-sub-date {
+  display: block;
+  font-size: 10px;
+  color: var(--color-text-muted);
+}
+
+.imd-col-condition {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.imd-weather-icon {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #D97706;
+}
+
+.imd-weather-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.imd-col-temp {
+  white-space: nowrap;
+}
+
+.imd-temp-max {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.imd-temp-min {
+  color: var(--color-text-secondary);
+}
+
+.imd-col-rh {
+  white-space: nowrap;
+}
+
+.imd-sub-rh {
+  display: block;
+  font-size: 10px;
+  color: var(--color-text-muted);
+}
+
+.imd-col-rain strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+
+.imd-col-warning {
+  white-space: nowrap;
+}
+
+.imd-warning-pill {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+}
+
+.imd-warning-pill--success {
+  background: rgba(46, 125, 50, 0.15);
+  color: #2e7d32;
+}
+
+.imd-warning-pill--warning {
+  background: rgba(245, 158, 11, 0.18);
+  color: #b45309;
+}
+
+.imd-warning-pill--danger {
+  background: rgba(239, 68, 68, 0.15);
+  color: #dc2626;
+}
+
+.imd-col-advisory {
+  min-width: 220px;
+}
+
+.imd-adv-crop, .imd-adv-irri {
+  font-size: 11px;
+  line-height: 1.35;
+  margin: 0 0 4px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.imd-adv-crop svg {
+  width: 13px;
+  height: 13px;
+  color: var(--color-brand);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.imd-adv-irri svg {
+  width: 13px;
+  height: 13px;
+  color: #0288D1;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── Legend Footer ──────────────────────────────────────── */
+.imd-legend-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-bg-input);
+  border-radius: var(--radius-md);
+  font-size: 11px;
+}
+
+.imd-legend-title {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 768px) {
+  .imd-synopsis-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .imd-header {
+    flex-direction: column;
+  }
+}

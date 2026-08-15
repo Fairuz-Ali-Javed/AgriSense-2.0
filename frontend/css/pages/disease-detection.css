@@ -1,0 +1,466 @@
+/* ============================================================
+   AgriSense — Disease Detection Page Styles
+   ============================================================ */
+
+.disease-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.disease-header-card {
+  background: linear-gradient(135deg, rgba(45, 139, 78, 0.08) 0%, rgba(22, 163, 74, 0.02) 100%);
+  border-left: 4px solid var(--color-brand);
+}
+
+.disease-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px var(--space-3);
+  background: var(--color-brand-light);
+  color: var(--color-brand);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-2);
+}
+
+.disease-header-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.disease-page-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.disease-page-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  max-width: 720px;
+  line-height: var(--line-height-normal);
+}
+
+/* ── Grid ────────────────────────────────────────────────── */
+.disease-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--space-5);
+}
+
+.disease-section-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.disease-section-title svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-brand);
+}
+
+.disease-crop-select-row {
+  margin-bottom: var(--space-4);
+}
+
+.disease-field-label {
+  display: block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-1);
+}
+
+.disease-select {
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--space-3);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  outline: none;
+}
+
+/* ── Dropzone ────────────────────────────────────────────── */
+.disease-dropzone {
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  cursor: pointer;
+  background-color: var(--color-bg-input);
+  transition: all var(--transition-fast);
+  margin-bottom: var(--space-4);
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.disease-dropzone:hover {
+  border-color: var(--color-brand);
+  background-color: var(--color-brand-light);
+}
+
+.disease-dropzone-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.disease-dropzone-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-brand);
+  margin-bottom: var(--space-1);
+}
+
+.disease-dropzone-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.disease-dropzone-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.disease-dropzone-hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.disease-preview-container {
+  position: relative;
+  max-width: 100%;
+}
+
+.disease-preview-img {
+  max-height: 200px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.disease-remove-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.disease-analyze-btn {
+  width: 100%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ── Diagnostic Result Card ──────────────────────────────── */
+.disease-result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.disease-placeholder-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-8) var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.disease-placeholder-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-2);
+  opacity: 0.5;
+}
+
+.disease-placeholder-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.disease-placeholder-text {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.disease-placeholder-sub {
+  font-size: var(--font-size-xs);
+  max-width: 400px;
+  margin-top: var(--space-1);
+}
+
+/* ── Active Diagnosis Output ─────────────────────────────── */
+.disease-diagnosis-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.disease-crop-pill {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand);
+  text-transform: uppercase;
+}
+
+.disease-name {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: #DC2626;
+  margin-top: 2px;
+}
+
+.disease-match-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.disease-match-pct {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.disease-match-lbl {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.disease-bar-track {
+  height: 6px;
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: var(--space-4);
+}
+
+.disease-bar-fill {
+  height: 100%;
+  background: #DC2626;
+  border-radius: var(--radius-full);
+}
+
+.disease-info-group {
+  padding: var(--space-3);
+  background: var(--color-bg-input);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-3);
+  border-left: 3px solid var(--color-border);
+}
+
+.disease-info-group--treatment {
+  border-left-color: var(--color-brand);
+  background: rgba(45, 139, 78, 0.05);
+}
+
+.disease-info-group--prevention {
+  border-left-color: #2563EB;
+  background: rgba(37, 99, 235, 0.05);
+}
+
+.disease-info-heading {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.disease-info-heading svg {
+  width: 14px;
+  height: 14px;
+}
+
+.disease-info-p {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+}
+
+/* ── Bottom Grid ─────────────────────────────────────────── */
+.disease-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+
+.disease-card-header {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.disease-card-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.disease-card-title svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-brand);
+}
+
+.disease-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.disease-history-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.disease-history-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.disease-history-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: #FEE2E2;
+  color: #DC2626;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.disease-history-info {
+  flex: 1;
+}
+
+.disease-history-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.disease-history-crop {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.disease-history-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 2px 0;
+}
+
+.disease-history-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.disease-history-conf {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* Common diseases */
+.disease-common-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.disease-common-card {
+  padding: var(--space-3);
+  background: var(--color-bg-input);
+  border-radius: var(--radius-md);
+}
+
+.disease-common-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-xs);
+  margin-bottom: 2px;
+}
+
+.disease-common-crop {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand);
+}
+
+.disease-common-risk {
+  color: var(--color-warning);
+}
+
+.disease-common-name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+}
+
+.disease-common-treatment {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 900px) {
+  .disease-grid,
+  .disease-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}

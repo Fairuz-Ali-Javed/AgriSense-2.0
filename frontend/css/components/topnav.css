@@ -1,0 +1,249 @@
+/* ============================================================
+   AgriSense — Top Navigation Bar Component
+   ============================================================ */
+
+/* ── Shell ───────────────────────────────────────────────── */
+.topnav-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-4);
+  height: 100%;
+}
+
+/* ── Hamburger / Menu ────────────────────────────────────── */
+.topnav-menu-btn {
+  flex-shrink: 0;
+}
+
+/* ── Search ──────────────────────────────────────────────── */
+.topnav-search {
+  flex: 1;
+  max-width: 520px;
+}
+
+.topnav-search-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.topnav-search-icon {
+  position: absolute;
+  left: var(--space-3);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  color: var(--color-text-muted);
+}
+
+.topnav-search-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.topnav-search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--space-4) 0 36px;
+  background-color: var(--color-bg-input);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  outline: none;
+  transition: border-color var(--transition-base),
+              background-color var(--transition-base),
+              box-shadow var(--transition-base);
+}
+
+.topnav-search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.topnav-search-input:focus {
+  border-color: var(--color-brand);
+  background-color: var(--color-bg-card);
+  box-shadow: 0 0 0 3px rgba(45, 139, 78, 0.10);
+}
+
+/* Remove native search decorations */
+.topnav-search-input::-webkit-search-cancel-button,
+.topnav-search-input::-webkit-search-decoration { display: none; }
+
+/* ── Actions Area ────────────────────────────────────────── */
+.topnav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+/* ── Vernacular Language Selector ────────────────────────── */
+.topnav-lang-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.topnav-lang-select {
+  height: 32px;
+  padding: 0 var(--space-2);
+  background-color: var(--color-bg-input);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-family: var(--font-family);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  outline: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.topnav-lang-select:hover,
+.topnav-lang-select:focus {
+  border-color: var(--color-brand);
+  background-color: var(--color-bg-card);
+}
+
+/* ── Generic Icon Button ─────────────────────────────────── */
+.topnav-icon-btn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast),
+              color var(--transition-fast);
+}
+
+.topnav-icon-btn:hover {
+  background-color: var(--color-bg-input);
+  color: var(--color-text-primary);
+}
+
+.topnav-icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ── Notification Badge ──────────────────────────────────── */
+.topnav-badge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background-color: var(--color-brand);
+  color: #fff;
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  line-height: 16px;
+  text-align: center;
+  border-radius: var(--radius-full);
+  pointer-events: none;
+}
+
+/* ── Theme Toggle Icons ──────────────────────────────────── */
+.theme-icon--moon { display: flex; }
+.theme-icon--sun  { display: none; }
+
+[data-theme="dark"] .theme-icon--moon { display: none; }
+[data-theme="dark"] .theme-icon--sun  { display: flex; }
+
+/* ── User Profile Button ─────────────────────────────────── */
+.topnav-user-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  margin-left: var(--space-1);
+  border: none;
+  background: none;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast);
+}
+
+.topnav-user-btn:hover {
+  background-color: var(--color-bg-input);
+}
+
+/* Avatar circle */
+.topnav-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--color-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.topnav-avatar-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.topnav-avatar-initials {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: #fff;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+/* User info text block */
+.topnav-user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+
+.topnav-user-name {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  line-height: var(--line-height-tight);
+}
+
+.topnav-user-role {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-tight);
+}
+
+.topnav-user-role svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+/* ── Responsive: hide user info text on tablet ───────────── */
+@media (max-width: 1199px) {
+  .topnav-user-info { display: none; }
+  .topnav-search    { max-width: none; }
+}
+
+@media (max-width: 767px) {
+  .topnav-inner { padding: 0 var(--space-4); gap: var(--space-2); }
+}

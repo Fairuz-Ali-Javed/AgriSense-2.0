@@ -1,0 +1,119 @@
+/* ============================================================
+   AgriSense — WelcomeHero Component
+   Gradient agricultural hero card with stat pills (No photo image).
+   ============================================================ */
+
+/* ── Card Shell ──────────────────────────────────────────── */
+.welcome-hero {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 140px;
+  display: flex;
+  align-items: stretch;
+  background: linear-gradient(135deg, #154c2d 0%, #1e643c 55%, #0f3922 100%);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ── Content ─────────────────────────────────────────────── */
+.welcome-hero-content {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-5) var(--space-6);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ── Title ───────────────────────────────────────────────── */
+.welcome-hero-title {
+  font-size: 21px;
+  font-weight: var(--font-weight-bold);
+  color: #ffffff;
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  margin-bottom: 4px;
+}
+
+/* ── Description ─────────────────────────────────────────── */
+.welcome-hero-desc {
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 480px;
+  line-height: var(--line-height-normal);
+  margin-bottom: var(--space-4);
+}
+
+/* ── Stat Pills Row ──────────────────────────────────────── */
+.welcome-hero-stats {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.welcome-hero-stat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-md);
+  padding: 6px var(--space-3);
+}
+
+/* Icon box inside each pill */
+.welcome-hero-stat-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.welcome-hero-stat-icon svg {
+  width: 15px;
+  height: 15px;
+  color: #ffffff;
+  stroke: #ffffff;
+}
+
+/* Text block inside each pill */
+.welcome-hero-stat-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.welcome-hero-stat-label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+}
+
+.welcome-hero-stat-value {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: #ffffff;
+  line-height: 1;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1199px) {
+  .welcome-hero { min-height: 135px; }
+  .welcome-hero-title { font-size: 19px; }
+}
+
+@media (max-width: 767px) {
+  .welcome-hero { min-height: 150px; }
+  .welcome-hero-title { font-size: 18px; }
+  .welcome-hero-desc { max-width: 100%; font-size: var(--font-size-xs); }
+  .welcome-hero-content { padding: var(--space-4); }
+}

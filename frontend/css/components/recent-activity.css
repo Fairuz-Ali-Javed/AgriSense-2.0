@@ -1,0 +1,130 @@
+/* ============================================================
+   AgriSense — Recent Activity Component
+   ============================================================ */
+
+/* ── Shell ───────────────────────────────────────────────── */
+.recent-activity {
+  /* inherits .card */
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+.recent-activity-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.recent-activity-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.recent-activity-title svg {
+  width: 17px;
+  height: 17px;
+  color: var(--color-brand);
+}
+
+/* ── Activity List ───────────────────────────────────────── */
+.recent-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Activity Item ───────────────────────────────────────── */
+.recent-activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.recent-activity-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.recent-activity-item:first-child {
+  padding-top: 0;
+}
+
+/* ── Icon Badge ──────────────────────────────────────────── */
+.recent-activity-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-brand-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.recent-activity-icon svg {
+  width: 13px;
+  height: 13px;
+  color: var(--color-brand);
+}
+
+/* Variant icon backgrounds */
+.recent-activity-icon--sensor {
+  background-color: #EFF6FF;
+}
+.recent-activity-icon--sensor svg {
+  color: #3B82F6;
+}
+
+.recent-activity-icon--crop {
+  background-color: var(--color-brand-light);
+}
+.recent-activity-icon--crop svg {
+  color: var(--color-brand);
+}
+
+.recent-activity-icon--report {
+  background-color: #FFF7ED;
+}
+.recent-activity-icon--report svg {
+  color: #F97316;
+}
+
+/* ── Text Content ────────────────────────────────────────── */
+.recent-activity-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.recent-activity-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-snug);
+}
+
+.recent-activity-time {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-normal);
+}
+
+/* ── Dark Theme ──────────────────────────────────────────── */
+[data-theme="dark"] .recent-activity-icon--sensor {
+  background-color: rgba(59, 130, 246, 0.12);
+}
+
+[data-theme="dark"] .recent-activity-icon--crop {
+  background-color: rgba(45, 139, 78, 0.12);
+}
+
+[data-theme="dark"] .recent-activity-icon--report {
+  background-color: rgba(249, 115, 22, 0.12);
+}

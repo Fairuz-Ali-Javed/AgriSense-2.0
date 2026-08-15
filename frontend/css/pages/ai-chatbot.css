@@ -1,0 +1,209 @@
+/* ============================================================
+   AgriSense — AI Chatbot Page Styles
+   ============================================================ */
+
+.chatbot-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  height: calc(100vh - 120px);
+  min-height: 550px;
+}
+
+.chatbot-header-card {
+  padding: var(--space-4) var(--space-5);
+  background: linear-gradient(135deg, rgba(45, 139, 78, 0.08) 0%, rgba(22, 163, 74, 0.02) 100%);
+  border-left: 4px solid var(--color-brand);
+  flex-shrink: 0;
+}
+
+.chatbot-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px var(--space-3);
+  background: var(--color-brand-light);
+  color: var(--color-brand);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: 2px;
+}
+
+.chatbot-header-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.chatbot-page-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: 2px;
+}
+
+.chatbot-page-desc {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* ── Main Chat Window ────────────────────────────────────── */
+.chatbot-main-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--space-4);
+  overflow: hidden;
+}
+
+.chatbot-messages-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  scrollbar-width: thin;
+}
+
+.chat-msg {
+  display: flex;
+  gap: var(--space-3);
+  max-width: 80%;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.chat-msg--user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.chat-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chat-msg--bot .chat-avatar {
+  background: var(--color-brand-light);
+  color: var(--color-brand);
+}
+
+.chat-msg--user .chat-avatar {
+  background: var(--color-bg-input);
+  color: var(--color-text-primary);
+}
+
+.chat-avatar svg {
+  width: 16px;
+  height: 16px;
+}
+
+.chat-bubble {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  position: relative;
+}
+
+.chat-msg--bot .chat-bubble {
+  background: var(--color-bg-input);
+  color: var(--color-text-primary);
+  border-bottom-left-radius: 2px;
+}
+
+.chat-msg--user .chat-bubble {
+  background: var(--color-brand);
+  color: #fff;
+  border-bottom-right-radius: 2px;
+}
+
+.chat-timestamp {
+  display: block;
+  font-size: 10px;
+  opacity: 0.7;
+  margin-top: 4px;
+  text-align: right;
+}
+
+/* ── Chips ───────────────────────────────────────────────── */
+.chatbot-quick-chips {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.chat-chip {
+  padding: 4px var(--space-3);
+  background: var(--color-bg-input);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.chat-chip:hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+  background: var(--color-brand-light);
+}
+
+/* ── Input Row ───────────────────────────────────────────── */
+.chatbot-input-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.chatbot-text-input {
+  flex: 1;
+  height: 42px;
+  padding: 0 var(--space-3);
+  background: var(--color-bg-input);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  outline: none;
+}
+
+.chatbot-text-input:focus {
+  border-color: var(--color-brand);
+}
+
+.chatbot-submit-btn {
+  width: 42px;
+  height: 42px;
+  background: var(--color-brand);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.chatbot-submit-btn:hover {
+  background: var(--color-brand-dark);
+}
+
+.chatbot-submit-btn svg {
+  width: 18px;
+  height: 18px;
+}
