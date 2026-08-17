@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>AgriSense — Smart Farming Dashboard</title>
+  <meta name="description" content="AgriSense: AI-powered agricultural dashboard with real-time soil sensor data, weather forecasts, crop recommendations, and market prices for smarter farming.">
+  <meta name="theme-color" content="#2D8B4E">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&display=swap" rel="stylesheet">
+
+  <!-- Core & Component CSS -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components/card.css">
+  <link rel="stylesheet" href="css/components/sidebar.css">
+  <link rel="stylesheet" href="css/components/topnav.css">
+  <link rel="stylesheet" href="css/components/welcome-hero.css">
+  <link rel="stylesheet" href="css/components/weather-card.css">
+  <link rel="stylesheet" href="css/components/crop-recommendation.css">
+  <link rel="stylesheet" href="css/components/soil-content.css">
+  <link rel="stylesheet" href="css/components/market-prices.css">
+  <link rel="stylesheet" href="css/components/ai-chatbot.css">
+  <link rel="stylesheet" href="css/components/recent-activity.css">
+  <link rel="stylesheet" href="css/components/latest-news.css">
+  <link rel="stylesheet" href="css/components/crop-compare.css">
+  <link rel="stylesheet" href="css/components/crop-detail-modal.css">
+  <link rel="stylesheet" href="css/components/weather-modal.css">
+  <link rel="stylesheet" href="css/components/feedback-widget.css">
+
+  <!-- Page Styles -->
+  <link rel="stylesheet" href="css/pages/disease-detection.css">
+  <link rel="stylesheet" href="css/pages/market-prices.css">
+  <link rel="stylesheet" href="css/pages/news.css">
+  <link rel="stylesheet" href="css/pages/my-sensors.css">
+  <link rel="stylesheet" href="css/pages/profile.css">
+  <link rel="stylesheet" href="css/pages/settings.css">
+  <link rel="stylesheet" href="css/pages/ai-chatbot.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+
+<body>
+
+  <div class="app-shell" id="app-shell">
+
+    <!-- ── Sidebar ────────────────────────────────────────── -->
+    <aside
+      class="sidebar"
+      id="sidebar"
+      role="navigation"
+      aria-label="Main navigation"
+    >
+      <!-- Populated by js/components/Sidebar.js -->
+    </aside>
+
+    <!-- ── Top Navigation ─────────────────────────────────── -->
+    <header
+      class="topnav"
+      id="topnav"
+      role="banner"
+    >
+      <!-- Populated by js/components/TopNavbar.js -->
+    </header>
+
+    <!-- ── Main Content (Router View) ─────────────────────── -->
+    <main
+      class="main-content"
+      id="main-content"
+      role="main"
+      aria-label="Dashboard content"
+    >
+      <!-- Populated dynamically by Router -->
+    </main>
+
+    <!-- ── Right Rail ──────────────────────────────────────── -->
+    <aside
+      class="right-rail"
+      id="right-rail"
+      aria-label="Dashboard widgets"
+    >
+      <div id="weather-card-mount"></div>
+      <div id="market-prices-mount"></div>
+      <div id="ai-chatbot-mount"></div>
+      <div id="recent-activity-mount"></div>
+    </aside>
+
+  </div><!-- /.app-shell -->
+
+  <!-- Mobile sidebar backdrop -->
+  <div
+    class="sidebar-backdrop"
+    id="sidebar-backdrop"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Crop detail modal container -->
+  <div id="crop-detail-modal-mount"></div>
+
+  <!-- Weather full forecast modal container -->
+  <div id="weather-modal-mount"></div>
+
+  <!-- Farmer feedback floating widget container -->
+  <div id="feedback-widget-mount"></div>
+
+  <!-- App Bootstrap -->
+  <script type="module" src="js/app.js"></script>
+
+</body>
+</html>

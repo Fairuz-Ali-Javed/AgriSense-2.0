@@ -1,0 +1,208 @@
+/* ============================================================
+   AgriSense — Layout
+   3-column dashboard grid:
+     [sidebar 220px] | [main content flex:1] | [right rail 280px]
+   Top navigation spans columns 2–3 (topnav row).
+   ============================================================ */
+
+/* ── Base font & color applied to body ──────────────────── */
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-page);
+}
+
+/* ── App Shell Grid ─────────────────────────────────────── */
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr var(--right-rail-width);
+  grid-template-rows: var(--topnav-height) 1fr;
+  grid-template-areas:
+    "sidebar topnav    topnav"
+    "sidebar main      right-rail";
+  height: 100vh;
+  /* Modern mobile-safe viewport unit with graceful fallback */
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────── */
+.sidebar {
+  grid-area: sidebar;
+  background-color: var(--color-bg-sidebar);
+  border-right: 1px solid var(--color-border);
+  overflow: hidden;
+  z-index: var(--z-sidebar);
+}
+
+/* ── Top Navigation ──────────────────────────────────────── */
+.topnav {
+  grid-area: topnav;
+  background-color: var(--color-bg-topnav);
+  border-bottom: 1px solid var(--color-border);
+  z-index: var(--z-topnav);
+}
+
+/* ── Main Content Area ───────────────────────────────────── */
+.main-content {
+  grid-area: main;
+  background-color: var(--color-bg-page);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--content-padding);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  /* Subtle scrollbar styling */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.main-content::-webkit-scrollbar { width: 5px; }
+.main-content::-webkit-scrollbar-track { background: transparent; }
+.main-content::-webkit-scrollbar-thumb { background-color: var(--color-border); border-radius: var(--radius-full); }
+
+.dashboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* ── Right Rail ──────────────────────────────────────────── */
+.right-rail {
+  grid-area: right-rail;
+  background-color: var(--color-bg-page);
+  border-left: 1px solid var(--color-border);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--content-padding) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.right-rail::-webkit-scrollbar { width: 5px; }
+.right-rail::-webkit-scrollbar-track { background: transparent; }
+.right-rail::-webkit-scrollbar-thumb { background-color: var(--color-border); border-radius: var(--radius-full); }
+
+/* Cards in right rail use compact padding to maximise content area */
+.right-rail .card {
+  padding: var(--space-4);
+}
+
+/* ============================================================
+   Phase 1 — Placeholder Blocks
+   Visualize future component positions with labeled
+   dashed-border regions. Replaced in Phase 2+.
+   ============================================================ */
+.placeholder-block {
+  min-height: var(--ph-height, 150px);
+  background-color: var(--color-bg-card);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  position: relative;
+}
+
+.placeholder-block::before {
+  content: attr(data-label);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.placeholder-block::after {
+  content: "Phase 2";
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+/* Bottom row — RecentActivity (1fr) + LatestNews (2fr) */
+.ph-bottom-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.ph-bottom-row .placeholder-block {
+  min-height: var(--ph-height, 180px);
+}
+
+/* ============================================================
+   Responsive Breakpoints
+   ============================================================ */
+
+/* ── Tablet: 768px – 1199px ─────────────────────────────── */
+@media (max-width: 1199px) {
+  .app-shell {
+    grid-template-columns: var(--sidebar-width) 1fr;
+    grid-template-areas:
+      "sidebar topnav"
+      "sidebar main";
+  }
+
+  /* Right rail collapses — Phase 2 will add a drawer/sheet */
+  .right-rail {
+    display: none;
+  }
+}
+
+/* ── Mobile: < 768px ─────────────────────────────────────── */
+@media (max-width: 767px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: var(--topnav-height) 1fr;
+    grid-template-areas:
+      "topnav"
+      "main";
+  }
+
+  /* Sidebar becomes a slide-in overlay */
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--sidebar-width);
+    z-index: var(--z-overlay);
+    transform: translateX(-100%);
+    transition: transform var(--transition-slow);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar--mobile-open {
+    transform: translateX(0);
+  }
+
+  .right-rail {
+    display: none;
+  }
+
+  .ph-bottom-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Backdrop for mobile sidebar */
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: calc(var(--z-overlay) - 1);
+  }
+
+  .sidebar-backdrop--visible {
+    display: block;
+  }
+}

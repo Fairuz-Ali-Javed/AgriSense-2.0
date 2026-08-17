@@ -1,0 +1,12 @@
+{
+  "name": "agrisense-dummy-backend",
+  "version": "1.0.0",
+  "description": "Dummy REST API backend for AgriSense Dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["agrisense", "iot", "agriculture", "dummy-api"],
+  "author": "",
+  "license": "ISC"
+}

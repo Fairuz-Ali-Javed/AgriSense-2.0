@@ -1,0 +1,322 @@
+/* ============================================================
+   AgriSense — Crop Detail Modal
+   Full crop recommendation overlay with ranked crops table.
+   ============================================================ */
+
+/* ── Backdrop ────────────────────────────────────────────── */
+.crop-detail-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-base), visibility var(--transition-base);
+}
+
+.crop-detail-backdrop--open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ── Modal Panel ─────────────────────────────────────────── */
+.crop-detail-panel {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  max-width: 820px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: var(--space-6);
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+/* ── Close Button ────────────────────────────────────────── */
+.crop-detail-close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: var(--color-bg-input);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  transition: background-color var(--transition-fast);
+}
+
+.crop-detail-close:hover {
+  background-color: var(--color-border);
+}
+
+.crop-detail-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+.crop-detail-header {
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.crop-detail-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.crop-detail-title svg {
+  width: 20px;
+  height: 20px;
+  color: var(--color-brand);
+}
+
+.crop-detail-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* ── Section heading ─────────────────────────────────────── */
+.crop-detail-section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.crop-detail-section-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.crop-detail-section-desc {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.crop-detail-info-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.crop-detail-info-link:hover {
+  color: var(--color-text-primary);
+}
+
+.crop-detail-info-link svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ── Table Header ────────────────────────────────────────── */
+.crop-detail-table-header {
+  display: grid;
+  grid-template-columns: 50px 140px 180px 150px 1fr 30px;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ── Crop Row ────────────────────────────────────────────── */
+.crop-detail-row {
+  display: grid;
+  grid-template-columns: 50px 140px 180px 150px 1fr 30px;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-4) var(--space-3);
+  border-bottom: 1px solid var(--color-border-light);
+  transition: background-color var(--transition-fast);
+}
+
+.crop-detail-row:last-child {
+  border-bottom: none;
+}
+
+.crop-detail-row:hover {
+  background-color: var(--color-bg-hover);
+}
+
+/* Rank badge */
+.crop-detail-rank {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-brand);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Crop name + icon */
+.crop-detail-crop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.crop-detail-crop-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-brand-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .crop-detail-crop-icon {
+  background-color: var(--color-nitrogen-bg);
+}
+
+.crop-detail-crop-icon svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-brand);
+}
+
+.crop-detail-crop-name {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+/* Probability */
+.crop-detail-prob {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.crop-detail-prob-value {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.crop-detail-prob-bar {
+  height: 6px;
+  background-color: var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  max-width: 120px;
+}
+
+.crop-detail-prob-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background-color: var(--color-brand);
+}
+
+/* Suitability badge */
+.crop-detail-suit {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.crop-detail-suit--high     { background-color: var(--color-success-bg); color: var(--color-success); }
+.crop-detail-suit--very     { background-color: var(--color-success-bg); color: #15803D; }
+.crop-detail-suit--moderate { background-color: var(--color-warning-bg); color: var(--color-warning); }
+.crop-detail-suit--less     { background-color: #FFF7ED; color: #C2410C; }
+
+[data-theme="dark"] .crop-detail-suit--less { background-color: rgba(194, 65, 12, 0.12); }
+
+/* Why suitable reasons */
+.crop-detail-reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.crop-detail-reason {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-snug);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+
+.crop-detail-reason::before {
+  content: '•';
+  color: var(--color-brand);
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+/* Chevron */
+.crop-detail-chevron {
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+}
+
+.crop-detail-chevron svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 767px) {
+  .crop-detail-panel {
+    padding: var(--space-4);
+    max-height: 90vh;
+  }
+
+  .crop-detail-table-header {
+    display: none;
+  }
+
+  .crop-detail-row {
+    grid-template-columns: 32px 1fr;
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+
+  .crop-detail-prob,
+  .crop-detail-suit,
+  .crop-detail-reasons,
+  .crop-detail-chevron {
+    grid-column: 2;
+  }
+}
