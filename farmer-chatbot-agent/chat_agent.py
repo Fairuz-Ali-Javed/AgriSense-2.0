@@ -14,7 +14,6 @@ from weather_client import get_current_weather
 from youtube_client import search_youtube_video
 from web_search_tool import web_search_tool
 
-# LLM (Groq only)
 llm = ChatGroq(
     api_key=GROQ_API_KEY,
     model=GROQ_MODEL,
@@ -23,9 +22,6 @@ llm = ChatGroq(
 
 tools = [get_current_weather, search_youtube_video, web_search_tool]
 
-# In-memory checkpointer keeps conversation history per thread_id.
-# Swap this for a persistent checkpointer (e.g. SqliteSaver/PostgresSaver)
-# if you need history to survive server restarts.
 _checkpointer = MemorySaver()
 
 agent = create_react_agent(

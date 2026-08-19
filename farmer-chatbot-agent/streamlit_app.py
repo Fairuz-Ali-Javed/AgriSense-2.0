@@ -15,21 +15,17 @@ st.set_page_config(page_title="Farmer Chatbot", page_icon="🌾")
 st.title("🌾 Farmer Chatbot (Test UI)")
 st.caption("Ask about weather, crop videos, farming advice, prices, schemes, etc. — Hindi or English.")
 
-# Give each browser session a stable thread_id so conversation memory works
 if "thread_id" not in st.session_state:
     st.session_state.thread_id = str(uuid.uuid4())
 
-# Store chat history for display
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-# Render past messages
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
 
-# Chat input
-user_input = st.chat_input("Type your question... (Hindi ya English mein)")
+user_input = st.chat_input("Type your question... (Hindi or English )")
 
 if user_input:
     st.session_state.messages.append({"role": "user", "content": user_input})
