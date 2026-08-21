@@ -1,0 +1,94 @@
+
+.market-prices {
+
+}
+
+.market-prices-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.market-prices-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-tight);
+}
+
+.market-prices-subtitle {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+}
+
+.market-prices-viewall {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-brand);
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+}
+
+.market-prices-viewall:hover {
+  text-decoration: underline;
+}
+
+.market-prices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.market-prices-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.market-prices-item:last-child {
+  border-bottom: none;
+}
+
+.market-prices-crop {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.market-prices-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.market-prices-price {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.market-prices-change {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.market-prices-change--up {
+  color: var(--color-success);
+}
+
+.market-prices-change--down {
+  color: var(--color-danger);
+}
+
+.market-prices-change svg {
+  width: 12px;
+  height: 12px;
+}

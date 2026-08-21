@@ -1,0 +1,67 @@
+[
+  {
+    "rank": 1,
+    "crop": "Wheat",
+    "icon": "wheat",
+    "probability": 90,
+    "suitability": "Highly Suitable",
+    "suitClass": "high",
+    "reasons": [
+      "Ideal for current soil nutrients (N: 56, P: 32, K: 245)",
+      "Good match for pH (6.8) and organic matter (2.1%)",
+      "High yield potential in your region"
+    ]
+  },
+  {
+    "rank": 2,
+    "crop": "Rice (Paddy)",
+    "icon": "wheat",
+    "probability": 80,
+    "suitability": "Very Suitable",
+    "suitClass": "very",
+    "reasons": [
+      "Nutrient levels support good vegetative growth",
+      "Suitable for current moisture conditions (23%)",
+      "Market demand is high in Kanpur region"
+    ]
+  },
+  {
+    "rank": 3,
+    "crop": "Maize",
+    "icon": "wheat",
+    "probability": 70,
+    "suitability": "Moderately Suitable",
+    "suitClass": "moderate",
+    "reasons": [
+      "Requires medium nitrogen boost (target 120 kg/ha)",
+      "Good adaptability to local climate",
+      "Average yield expected with current EC (0.78 dS/m)"
+    ]
+  },
+  {
+    "rank": 4,
+    "crop": "Mustard",
+    "icon": "wheat",
+    "probability": 62,
+    "suitability": "Moderately Suitable",
+    "suitClass": "moderate",
+    "reasons": [
+      "Optimal temperature and pH match",
+      "Requires moderate moisture adjustment",
+      "High profit margin in current season"
+    ]
+  },
+  {
+    "rank": 5,
+    "crop": "Gram (Chickpea)",
+    "icon": "wheat",
+    "probability": 50,
+    "suitability": "Less Suitable",
+    "suitClass": "less",
+    "reasons": [
+      "Low organic matter for optimal pod formation",
+      "Needs phosphorus improvement",
+      "Irrigation availability may require regulation"
+    ]
+  }
+]

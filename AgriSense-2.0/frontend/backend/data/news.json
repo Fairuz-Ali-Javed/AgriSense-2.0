@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "PM-KISAN 17th Installment Released",
+    "description": "Get the latest updates on PM-KISAN scheme and direct benefit transfer for registered farmers.",
+    "date": "14 Aug 2025",
+    "category": "Government Schemes",
+    "image": "assets/news-pm-kisan.jpg"
+  },
+  {
+    "id": 2,
+    "title": "New Subsidy on Drip Irrigation",
+    "description": "Up to 55% subsidy available for small and marginal farmers on micro-irrigation installations.",
+    "date": "13 Aug 2025",
+    "category": "Technology & Subsidies",
+    "image": "assets/news-drip-irrigation.jpg"
+  },
+  {
+    "id": 3,
+    "title": "Soil Health Card Scheme Benefits",
+    "description": "Know how periodic soil testing can boost your yield and reduce chemical fertilizer expenses.",
+    "date": "12 Aug 2025",
+    "category": "Government Schemes",
+    "image": "assets/news-soil-health.jpg"
+  }
+]

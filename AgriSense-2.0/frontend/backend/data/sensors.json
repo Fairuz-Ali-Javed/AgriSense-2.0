@@ -1,0 +1,54 @@
+[
+  {
+    "id": "SN-AX12B7",
+    "name": "North Field Sensor",
+    "location": "Plot 3, North Farm",
+    "crop": "Wheat",
+    "status": "online",
+    "battery": 88,
+    "lastSync": "14 Aug 2025, 10:30 AM",
+    "signalStrength": "strong",
+    "moisture": 23,
+    "temp": 28,
+    "ph": 6.8
+  },
+  {
+    "id": "SN-BY34C9",
+    "name": "South Orchard Sensor",
+    "location": "Plot 1, South Farm",
+    "crop": "Rice (Paddy)",
+    "status": "online",
+    "battery": 94,
+    "lastSync": "14 Aug 2025, 10:15 AM",
+    "signalStrength": "strong",
+    "moisture": 31,
+    "temp": 29,
+    "ph": 6.2
+  },
+  {
+    "id": "SN-CZ56D1",
+    "name": "Greenhouse Sensor #1",
+    "location": "Greenhouse A",
+    "crop": "Tomato / Vegetable",
+    "status": "warning",
+    "battery": 32,
+    "lastSync": "14 Aug 2025, 08:45 AM",
+    "signalStrength": "fair",
+    "moisture": 18,
+    "temp": 32,
+    "ph": 7.1
+  },
+  {
+    "id": "SN-DW78E3",
+    "name": "East Field Sensor",
+    "location": "Plot 5, East Farm",
+    "crop": "Maize",
+    "status": "offline",
+    "battery": 0,
+    "lastSync": "12 Aug 2025, 04:20 PM",
+    "signalStrength": "none",
+    "moisture": 19,
+    "temp": 27,
+    "ph": 6.5
+  }
+]

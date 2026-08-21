@@ -1,0 +1,27 @@
+{
+  "name": "elizabeth",
+  "role": "Farmer & Landowner",
+  "phone": "+91 9876",
+  "email": "divyansh.saini@agrisense.in",
+  "location": "Kanpur Nagar, Uttar Pradesh, India",
+  "avatar": "assets/farmer-premium.jpg",
+  "memberSince": "March 2024",
+  "plan": "AgriSense Pro",
+  "farmDetails": {
+    "totalArea": "14.5 Acres",
+    "soilType": "Alluvial / Loamy Soil",
+    "primaryCrops": [
+      "Wheat",
+      "Rice (Paddy)",
+      "Mustard"
+    ],
+    "irrigationType": "Tube-well with Drip System",
+    "activeSensors": 4
+  },
+  "notifications": {
+    "smsAlerts": true,
+    "whatsappUpdates": true,
+    "weatherWarnings": true,
+    "marketPriceAlerts": false
+  }
+}

@@ -1,0 +1,10 @@
+[
+  { "id": 1, "crop": "Wheat", "price": 2125, "unit": "/Quintal", "change": 2.5, "trend": "up" },
+  { "id": 2, "crop": "Rice (Paddy)", "price": 1890, "unit": "/Quintal", "change": 1.2, "trend": "down" },
+  { "id": 3, "crop": "Maize", "price": 1780, "unit": "/Quintal", "change": 1.8, "trend": "up" },
+  { "id": 4, "crop": "Gram", "price": 5240, "unit": "/Quintal", "change": 3.1, "trend": "up" },
+  { "id": 5, "crop": "Mustard", "price": 5450, "unit": "/Quintal", "change": 0.8, "trend": "up" },
+  { "id": 6, "crop": "Cotton", "price": 6800, "unit": "/Quintal", "change": 2.1, "trend": "down" },
+  { "id": 7, "crop": "Soybean", "price": 4350, "unit": "/Quintal", "change": 1.5, "trend": "up" },
+  { "id": 8, "crop": "Sugarcane", "price": 350, "unit": "/Quintal", "change": 0.0, "trend": "up" }
+]
